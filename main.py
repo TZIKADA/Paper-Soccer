@@ -26,9 +26,9 @@ to the current state (including past versions that aren't included in the final 
 """
 
 
-##########################
+#####################
 ### Game Graphics ###
-##########################
+#####################
 class Graphics:
     """
     The graphical part of the game. This class determines the way the game looks and how
