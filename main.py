@@ -950,9 +950,6 @@ class Graphics:
             # List possible moves
             possible_paths = controller.logic.board_class.find_all_paths(pos, board)
 
-            # Track user input for the konami code
-            input_sequence = []
-
             # Number of moves take in the last manual turn
             moves_taken = 0
 
