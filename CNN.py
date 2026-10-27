@@ -3,9 +3,9 @@ import pickle
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.model_selection import train_test_split
-from tensorflow.keras import initializers
-from tensorflow.keras.layers import Conv2D, Dense, Flatten
-from tensorflow.keras.models import Sequential
+from tensorflow.keras import initializers  # pyright: ignore[reportMissingModuleSource]
+from tensorflow.keras.layers import Conv2D, Dense, Flatten  # pyright: ignore[reportMissingModuleSource]
+from tensorflow.keras.models import Sequential  # pyright: ignore[reportMissingModuleSource]
 
 
 class Util:

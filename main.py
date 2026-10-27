@@ -17,7 +17,7 @@ import sys  # for system handling
 import time  # for faking a loading process when the AI makes a turn
 
 import pygame  # for graphics
-from tensorflow import keras  # for CNN
+from tensorflow import keras  # for CNN  # pyright: ignore[reportMissingModuleSource]
 
 """
 Each function that I consider as crucial is marked with a number.
@@ -61,39 +61,35 @@ class Graphics:
             "yellow": (255, 222, 0, 255),
         }
 
+        # Default Settings
+        # Graphics
+        self.BACKGROUND_COLOR = self.COLOR["red"]
+        self.TITLE_COLOR = self.COLOR["black"]
+        self.TURN_DECLARATION_COLOR1 = self.COLOR["black"]
+        self.TURN_DECLARATION_COLOR2 = self.Util.brightness_adjustment(
+            self.COLOR["red"], 0.5
+        )
+        self.BUTTON_RECT_COLOR = self.COLOR["black"]
+        self.BUTTON_TEXT_COLOR = self.COLOR["red"]
+        self.ADJ_RECT_COLOR = self.COLOR["white"]
+        self.ADJ_TEXT_COLOR = self.COLOR["black"]
+        self.GAME_BOARD_COLOR = self.COLOR["black"]
+        self.SPECIAL_SPOTS_COLOR = self.COLOR["white"]
+        self.TEXT_FONT = "EASPORTS15.ttf"
+        # Technical settings
+        self.DIFFICULTY = [[0, 0], [0, 0]]
+        self.PLAYER_NAMES = ["Player 1", "Player 2"]
+
         self.load_settings()
 
     def load_settings(self):  # 2
         """Load the settings from a "settings" file. If no such file exists set them to default."""
-        default_settings = {
-            # Visual settings
-            "BACKGROUND_COLOR": self.COLOR["red"],
-            "TITLE_COLOR": self.COLOR["black"],
-            "TURN_DECLARATION_COLOR1": self.COLOR["black"],
-            "TURN_DECLARATION_COLOR2": self.Util.brightness_adjustment(
-                self.COLOR["red"], 0.5
-            ),
-            "BUTTON_RECT_COLOR": self.COLOR["black"],
-            "BUTTON_TEXT_COLOR": self.COLOR["red"],
-            "ADJ_RECT_COLOR": self.COLOR["white"],
-            "ADJ_TEXT_COLOR": self.COLOR["black"],
-            "GAME_BOARD_COLOR": self.COLOR["black"],
-            "SPECIAL_SPOTS_COLOR": self.COLOR["white"],
-            "TEXT_FONT": "EASPORTS15.ttf",
-            # Technical settings
-            "DIFFICULTY": [[0, 0], [0, 0]],
-            "PLAYER_NAMES": ["Player 1", "Player 2"],
-        }
-
         try:
             with open("settings", "r") as f:
-                settings = json.load(f)
+                for key, value in json.load(f).items():
+                    setattr(self, key, value)
         except (OSError, json.JSONDecodeError):
-            settings = default_settings
-
-        # Apply the settings
-        for key, value in settings.items():
-            setattr(self, key, value)
+            pass
 
     def save_settings(self):
         current_settings = {
