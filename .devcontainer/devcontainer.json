@@ -1,15 +1,17 @@
 {
-    "name": "paper-soccer",
-    "build": {
-        "dockerfile": "Dockerfile"
-    },
-    "runArgs": ["--userns=keep-id", "--group-add=keep-groups"],
-    "containerUser": "dev",
-    "remoteUser": "dev",
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/${localWorkspaceFolderBasename},type=bind,Z",
-    "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
-    "postCreateCommand": "UV_PYTHON_DOWNLOADS=automatic uv sync",
-    "mounts": [
-        "source=${localEnv:HOME}/$(localEnv:)/.config/git,target=/home/dev/.config/git,type=bind,readonly"
-    ]
+  "name": "paper-soccer",
+  "build": { "dockerfile": "Dockerfile" },
+
+  "runArgs": [
+    "--security-opt=label=disable",
+    "--userns=keep-id:uid=1000,gid=1000",
+  ],
+  "mounts": [
+    "source=${localEnv:HOME}/.config/git,target=/home/dev/.config/git,type=bind,readonly",
+  ],
+
+  "postStartCommand": ["uv", "sync"],
+
+  "containerUser": "dev",
+  "remoteUser": "dev",
 }
